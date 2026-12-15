@@ -3,245 +3,178 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reinos - La Última Corona</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROYAL CASINO</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#101322;color:white;
- font-family:Arial,sans-serif;min-height:100vh;
- background-image:radial-gradient(#303858 1px,transparent 1px);
- background-size:24px 24px;
-}
-header{text-align:center;padding:25px 10px}
-h1{color:#f5c451;font-size:34px;margin:5px}
-header p{color:#aab1ca}
-main{max-width:900px;margin:auto;padding:15px}
-.panel{
- background:#1c2238;border:1px solid #39425f;
- border-radius:15px;padding:22px;margin-bottom:18px;
-}
-input{
- background:#101628;color:white;border:1px solid #536080;
- border-radius:8px;padding:13px;width:100%;margin:7px 0;
- font-size:16px;
-}
-button{
- background:#dcae45;color:#171625;border:0;
- border-radius:9px;padding:13px 18px;
- font-weight:bold;cursor:pointer;margin:5px;
-}
-button:hover{filter:brightness(1.15)}
-button:disabled{opacity:.35;cursor:not-allowed}
-.secondary{background:#465274;color:white}
+body{margin:0;background:#100d18;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:24px;background:#1c1425;border-bottom:2px solid #d5a843}
+h1{color:#f3c75e;letter-spacing:5px;margin:5px}
+main{max-width:1000px;margin:auto;padding:16px}
+.box{background:#211b2c;border:1px solid #493852;border-radius:15px;padding:20px;margin:15px 0}
+input,select{background:#15121e;color:white;border:1px solid #665474;padding:12px;border-radius:8px;margin:5px}
+button{background:#d7ad4d;color:#211523;border:0;border-radius:9px;padding:12px 17px;font-weight:bold;cursor:pointer;margin:5px}
+button:hover{filter:brightness(1.2)}
+.secondary{background:#554466;color:white}
+.danger{background:#a94343;color:white}
 .hidden{display:none!important}
-#status{color:#f5c451;text-align:center;font-weight:bold}
-.players{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:10px;margin:20px 0;
-}
-.player{
- background:#252e49;border:1px solid #4a587b;
- padding:14px 5px;border-radius:12px;text-align:center;
-}
-.player.active{border:2px solid #f5c451}
-.player strong{display:block;margin-bottom:7px}
-.score{color:#f5c451;font-size:23px}
-.cards{
- display:flex;flex-wrap:wrap;justify-content:center;gap:12px;
- margin:25px 0;
-}
-.card{
- width:85px;height:120px;border-radius:12px;
- background:linear-gradient(145deg,#fff8e9,#e2d5b9);
- color:#222;display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- border:3px solid #c69b42;
- box-shadow:0 5px 12px #0007;
- font-size:32px;font-weight:bold;
-}
-.card small{font-size:11px;color:#755b2c}
-.card button{margin:0;padding:0;background:none;color:inherit}
-.playable{cursor:pointer;transition:.2s}
-.playable:hover{transform:translateY(-9px)}
-.played{background:#303c5b;border:1px solid #63769f;
- border-radius:10px;padding:15px;text-align:center}
-.played b{font-size:30px;color:#f5c451}
-#message{text-align:center;font-size:19px;color:#f5c451;
- min-height:30px;margin:15px}
-#roomCode{font-size:27px;color:#f5c451;letter-spacing:5px}
 .center{text-align:center}
-footer{text-align:center;color:#747e9d;padding:25px}
+.players{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.player{background:#30243c;border-radius:10px;padding:12px;text-align:center}
+.balance{font-size:23px;color:#f5ca60}
+#gameArea{min-height:290px;text-align:center}
+.gameTitle{color:#f4c65e;font-size:26px}
+.machine{font-size:65px;letter-spacing:8px;background:#130e1d;padding:25px;border:3px solid #d5a843;border-radius:15px;margin:20px auto;max-width:500px}
+.wheel{font-size:90px;margin:20px}
+.cards{font-size:40px;letter-spacing:5px;margin:20px}
+#status{color:#f4ca60;min-height:25px}
+.small{color:#b9a9c5;font-size:13px}
 </style>
 </head>
 <body>
 
 <header>
-<h1>⚔️ REINOS</h1>
-<p>LA ÚLTIMA CORONA · Juego de cartas para 3 jugadores</p>
+<h1>♛ ROYAL CASINO ♛</h1>
+<p>CASINO PRIVADO · 3 JUGADORES</p>
 </header>
 
 <main>
-
-<section id="menu" class="panel center">
-<h2>Bienvenido, estratega</h2>
-<p>Crea una sala o únete a una partida existente.</p>
+<section id="menu" class="box center">
+<h2>Bienvenido al Royal Casino</h2>
 <input id="name" maxlength="16" placeholder="Tu nombre">
 <br>
-<button onclick="createRoom()">👑 Crear partida</button>
-<hr style="border-color:#39425f;margin:20px">
-<input id="codeInput" maxlength="6" placeholder="Código de sala">
-<button class="secondary" onclick="joinRoom()">Unirse a partida</button>
+<button onclick="createRoom()">Crear casino</button>
+<hr>
+<input id="code" maxlength="6" placeholder="Código de sala">
+<button class="secondary" onclick="joinRoom()">Entrar al casino</button>
 <p id="error" style="color:#ff7777"></p>
 </section>
 
-<section id="lobby" class="panel hidden center">
-<h2>🏰 Sala de batalla</h2>
-<p>Comparte este código con tus amigos:</p>
-<div id="roomCode"></div>
+<section id="lobby" class="box center hidden">
+<h2>🏰 Tu casino privado</h2>
+<p>Código de acceso:</p>
+<h1 id="roomCode"></h1>
 <button class="secondary" onclick="copyCode()">Copiar código</button>
-<h3>Jugadores conectados</h3>
 <div id="lobbyPlayers"></div>
-<p id="lobbyInfo">Esperando jugadores...</p>
-<button id="startBtn" onclick="startGame()" class="hidden">
-⚔️ Comenzar partida
-</button>
+<p id="lobbyStatus"></p>
 </section>
 
-<section id="game" class="hidden">
-<div class="panel center">
-<h2 id="roundTitle">Ronda 1</h2>
-<p id="turnInfo">Esperando...</p>
-<div class="players" id="players"></div>
-<div id="message"></div>
+<section id="casino" class="hidden">
+<div class="box">
+<h2 class="center">💰 Jugadores y fichas</h2>
+<div id="players" class="players"></div>
 </div>
 
-<div class="panel">
-<h3 class="center">🃏 Tu mano</h3>
-<div id="hand" class="cards"></div>
-<p class="center" id="handInfo">Elige una carta para jugar.</p>
+<div id="hostPanel" class="box hidden">
+<h2>👑 Panel del anfitrión</h2>
+<p>Elige el juego que estará disponible para todos:</p>
+<button onclick="action('setgame',{game:'slots'})">🎰 Tragaperras</button>
+<button onclick="action('setgame',{game:'roulette'})">🎡 Ruleta</button>
+<button onclick="action('setgame',{game:'blackjack'})">🃏 Blackjack</button>
+<hr>
+<p>Administración</p>
+<div id="admin"></div>
+<button class="danger" onclick="resetBalances()">Reiniciar fichas</button>
 </div>
 
-<div class="panel">
-<h3 class="center">Cartas jugadas</h3>
-<div id="table" class="players"></div>
+<div class="box">
 <div class="center">
-<button id="nextBtn" onclick="nextRound()" class="hidden">
-Siguiente ronda →
-</button>
+<h2 class="gameTitle" id="gameName">Esperando al anfitrión...</h2>
+<p class="small" id="gameDescription"></p>
 </div>
+<div id="gameArea">
+<p>El anfitrión está preparando el casino.</p>
+</div>
+<p id="status" class="center"></p>
 </div>
 </section>
-
-<section id="finished" class="panel hidden center">
-<h1>🏆 ¡Partida terminada!</h1>
-<div id="finalResults"></div>
-<button onclick="location.reload()">Volver a jugar</button>
-</section>
-
 </main>
 
-<footer>REINOS · La Última Corona</footer>
-
 <script>
-let peer=null;
-let host=false;
-let room="";
-let mySlot=-1;
-let players=[];
+let peer,host=false,room="",slot=-1;
 let connections={};
-let state="lobby";
-let round=1;
-let turn=0;
-let maxRounds=5;
-let message="";
+let state={
+ game:"none",
+ players:[],
+ status:"Bienvenidos al casino"
+};
 
 const $=id=>document.getElementById(id);
+const symbols=["🍒","🍋","🍇","💎","7️⃣","⭐"];
 
 function show(id){
- ["menu","lobby","game","finished"].forEach(x=>
+ ["menu","lobby","casino"].forEach(x=>
  $(x).classList.toggle("hidden",x!==id));
 }
-
-function randomCode(){
- return Math.random().toString(36).substring(2,8).toUpperCase();
+function error(t){$("error").textContent=t}
+function randomCode(){return Math.random().toString(36).substring(2,8).toUpperCase()}
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
 function createRoom(){
- const name=$("name").value.trim();
- if(!name)return error("Escribe tu nombre.");
- host=true;
- room=randomCode();
- mySlot=0;
- players=[{name,hand:[],played:null,score:0}];
-
- peer=new Peer("reinos"+room);
+ const n=$("name").value.trim();
+ if(!n)return error("Escribe tu nombre.");
+ host=true;room=randomCode();slot=0;
+ state.players=[{name:n,money:1000,bj:null}];
+ peer=new Peer("royal"+room);
 
  peer.on("open",()=>{
  $("roomCode").textContent=room;
- show("lobby");
- updateLobby();
+ show("lobby");updateLobby();
  });
 
  peer.on("connection",conn=>{
- conn.on("data",data=>{
- if(data.type==="join"){
-  if(players.length>=3){
-   conn.send({type:"full"});
-   conn.close();
-   return;
+ conn.on("data",d=>{
+  if(d.type==="join"){
+   if(state.players.length>=3){
+    conn.send({type:"full"});conn.close();return;
+   }
+   const s=state.players.length;
+   state.players.push({name:d.name,money:1000,bj:null});
+   connections[s]=conn;
+   conn.send({type:"welcome",slot:s});
+   conn.on("data",msg=>handleRemote(s,msg));
+   updateLobby();broadcast();
   }
-  const slot=players.length;
-  players.push({
-   name:data.name,hand:[],played:null,score:0
-  });
-  connections[slot]=conn;
-  conn.send({type:"welcome",slot});
-  conn.on("data",d=>handleMessage(slot,d));
-  conn.on("close",()=>{});
-  updateLobby();
- }
  });
  });
-
- peer.on("error",e=>error("Error de conexión: "+e.type));
+ peer.on("error",e=>error("Error: "+e.type));
 }
 
 function joinRoom(){
- const name=$("name").value.trim();
- room=$("codeInput").value.trim().toUpperCase();
- if(!name)return error("Escribe tu nombre.");
- if(room.length!==6)return error("El código debe tener 6 caracteres.");
+ const n=$("name").value.trim();
+ room=$("code").value.trim().toUpperCase();
+ if(!n)return error("Escribe tu nombre.");
+ if(room.length!==6)return error("Código incorrecto.");
 
- host=false;
- peer=new Peer();
-
+ host=false;peer=new Peer();
  peer.on("open",()=>{
- const conn=peer.connect("reinos"+room);
+ const conn=peer.connect("royal"+room);
  connections[0]=conn;
-
- conn.on("open",()=>{
- conn.send({type:"join",name});
- });
-
- conn.on("data",data=>{
- if(data.type==="welcome"){
-  mySlot=data.slot;
-  show("lobby");
-  $("roomCode").textContent=room;
-  $("lobbyInfo").textContent="Conectado. Esperando al anfitrión...";
- }
- if(data.type==="full")error("La sala está llena.");
- if(data.type==="state")render(data.view);
+ conn.on("open",()=>conn.send({type:"join",name:n}));
+ conn.on("data",d=>{
+  if(d.type==="welcome"){
+   slot=d.slot;show("lobby");
+   $("roomCode").textContent=room;
+   $("lobbyStatus").textContent="Conectado. Esperando...";
+  }
+  if(d.type==="full")error("El casino está lleno.");
+  if(d.type==="state"){
+   state=d.state;render();
+  }
  });
  });
-
- peer.on("error",e=>error("No se pudo conectar. Comprueba el código."));
+ peer.on("error",()=>error("No se pudo conectar."));
 }
 
-function error(text){
- $("error").textContent=text;
+function updateLobby(){
+ $("lobbyPlayers").innerHTML=state.players.map(p=>
+ `<p>👤 ${safe(p.name)}</p>`).join("");
+ $("lobbyStatus").textContent=state.players.length+"/3 conectados";
 }
 
 function copyCode(){
@@ -249,181 +182,205 @@ function copyCode(){
  alert("Código copiado: "+room);
 }
 
-function updateLobby(){
- $("lobbyPlayers").innerHTML=players.map((p,i)=>
- `<div class="played">👤 ${escapeHTML(p.name)}
- ${i===0?"(Anfitrión)":""}</div>`
- ).join("");
-
- $("lobbyInfo").textContent=players.length+"/3 jugadores conectados";
-
- $("startBtn").classList.toggle("hidden",
- !host||players.length!==3);
-}
-
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&#39;"
- })[c]);
-}
-
-function startGame(){
- if(!host||players.length!==3)return;
-
- round=1;
- turn=0;
- state="playing";
-
- players.forEach(p=>{
- p.hand=Array.from({length:maxRounds},()=>1+Math.floor(Math.random()*12));
- p.played=null;
- p.score=0;
- });
-
- broadcast();
-}
-
-function handleMessage(slot,data){
+function handleRemote(s,msg){
  if(!host)return;
+ if(msg.type==="action")applyAction(s,msg.action,msg.data);
+}
 
- if(data.type==="play"){
-  playCard(slot,data.index);
+function action(a,d={}){
+ if(host)applyAction(slot,a,d);
+ else{
+  const c=connections[0];
+  if(c&&c.open)c.send({type:"action",action:a,data:d});
  }
-}
-
-function playCard(slot,index){
- if(state!=="playing"||slot!==turn)return;
-
- const p=players[slot];
- if(!p||p.played!==null)return;
- if(!Number.isInteger(index)||index<0||index>=p.hand.length)return;
-
- p.played=p.hand.splice(index,1)[0];
-
- const next=players.findIndex((x,i)=>
- i>slot&&x.played===null
- );
-
- const remaining=players.findIndex(x=>x.played===null);
-
- if(remaining===-1){
-  resolveRound();
- }else{
-  turn=remaining;
-  broadcast();
- }
-}
-
-function resolveRound(){
- const high=Math.max(...players.map(p=>p.played));
- const winners=players.filter(p=>p.played===high);
-
- let result="";
- if(winners.length===1){
-  winners[0].score++;
-  result="🏆 "+winners[0].name+" gana la ronda.";
- }else{
-  result="🤝 ¡Empate! Nadie gana esta ronda.";
- }
-
- message=result;
- state=round===maxRounds?"finished":"roundover";
- broadcast();
-}
-
-function nextRound(){
- if(!host||state!=="roundover")return;
- round++;
- turn=0;
- players.forEach(p=>p.played=null);
- state="playing";
- broadcast();
-}
-
-function makeView(slot){
- return {
- state,round,turn,message,mySlot:slot,
- players:players.map(p=>({
-  name:p.name,score:p.score,played:p.played
- })),
- hand:players[slot]?.hand||[]
- };
 }
 
 function broadcast(){
- render(makeView(mySlot));
-
- Object.entries(connections).forEach(([slot,conn])=>{
-  if(conn&&conn.open){
-   conn.send({type:"state",view:makeView(Number(slot))});
-  }
+ render();
+ Object.values(connections).forEach(c=>{
+  if(c&&c.open)c.send({type:"state",state});
  });
 }
 
-function render(v){
- if(v.state==="lobby")return;
+function applyAction(s,a,d){
+ const p=state.players[s];
+ if(!p)return;
 
- if(v.state==="finished"){
-  show("finished");
-  const sorted=[...v.players].sort((a,b)=>b.score-a.score);
-  $("finalResults").innerHTML=sorted.map((p,i)=>
-   `<p>${i===0?"👑": "⚔️"} ${escapeHTML(p.name)} — ${p.score} puntos</p>`
-  ).join("");
-  return;
+ if(a==="setgame"){
+  if(s!==0)return;
+  state.game=d.game;
+  state.status="El anfitrión ha cambiado el juego.";
+  state.players.forEach(p=>p.bj=null);
  }
 
- show("game");
-
- $("roundTitle").textContent="Ronda "+v.round+" / "+maxRounds;
- $("turnInfo").textContent=v.state==="roundover"
- ?"Ronda terminada": "Turno de: "+v.players[v.turn].name;
-
- $("message").textContent=v.message||"";
-
- $("players").innerHTML=v.players.map((p,i)=>`
- <div class="player ${v.state==="playing"&&v.turn===i?"active":""}">
- <strong>${escapeHTML(p.name)}</strong>
- <div class="score">${p.score} ⭐</div>
- <small>${p.played===null?"Esperando":"Carta jugada ✓"}</small>
- </div>
- `).join("");
-
- $("table").innerHTML=v.players.map(p=>`
- <div class="played">
- ${escapeHTML(p.name)}
- <br><b>${p.played===null?"❔":p.played}</b>
- </div>
- `).join("");
-
- const canPlay=v.state==="playing"&&v.turn===v.mySlot;
- $("handInfo").textContent=canPlay
- ?"¡Es tu turno! Selecciona una carta."
- :"Esperando tu turno...";
-
- $("hand").innerHTML=v.hand.map((n,i)=>`
- <div class="card ${canPlay?"playable":""}"
- ${canPlay?`onclick="sendPlay(${i})"`:""}>
- <small>REINOS</small>${n}
- <small>VALOR</small>
- </div>
- `).join("");
-
- $("nextBtn").classList.toggle("hidden",
- !(host&&v.state==="roundover"));
-}
-
-function sendPlay(index){
- if(host){
-  playCard(mySlot,index);
- }else{
-  const conn=connections[0];
-  if(conn&&conn.open){
-   conn.send({type:"play",index});
+ if(a==="add"){
+  if(s!==0)return;
+  if(state.players[d.target]){
+   state.players[d.target].money+=100;
+   state.status="El anfitrión ha añadido 100 fichas.";
   }
  }
+
+ if(a==="reset"){
+  if(s!==0)return;
+  state.players.forEach(p=>{p.money=1000;p.bj=null});
+  state.status="Saldos reiniciados.";
+ }
+
+ if(a==="slots"){
+  if(state.game!=="slots"||p.money<10)return;
+  p.money-=10;
+  const r=Array.from({length:3},()=>symbols[Math.floor(Math.random()*symbols.length)]);
+  let prize=0;
+  if(r[0]===r[1]&&r[1]===r[2]){
+   prize=r[0]==="7️⃣"?300:r[0]==="💎"?200:100;
+  }else if(r[0]===r[1]||r[1]===r[2]||r[0]===r[2]){
+   prize=20;
+  }
+  p.money+=prize;
+  state.result={type:"slots",player:s,roll:r,prize};
+  state.status=prize?"¡Premio de "+prize+" fichas!":"No hay premio esta vez.";
+ }
+
+ if(a==="roulette"){
+  if(state.game!=="roulette")return;
+  const amount=Math.max(1,Math.min(500,Math.floor(Number(d.amount))));
+  if(!Number.isFinite(amount)||p.money<amount)return;
+  p.money-=amount;
+  const num=Math.floor(Math.random()*37);
+  const color=num===0?"green":([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36].includes(num)?"red":"black");
+  const win=d.color===color;
+  const prize=win?amount*(color==="green"?14:2):0;
+  p.money+=prize;
+  state.result={type:"roulette",num,color,win,prize,player:s};
+  state.status=win?"¡Has ganado "+prize+" fichas!":"La banca gana.";
+ }
+
+ if(a==="bjstart"){
+  if(state.game!=="blackjack"||p.money<20||p.bj)return;
+  p.money-=20;
+  p.bj={cards:[card(),card()],dealer:[card(),card()],done:false,result:""};
+  if(total(p.bj.cards)===21)finishBJ(p);
+  state.status=p.name+" ha empezado una partida de blackjack.";
+ }
+
+ if(a==="bjhit"){
+  if(state.game!=="blackjack"||!p.bj||p.bj.done)return;
+  p.bj.cards.push(card());
+  if(total(p.bj.cards)>21){
+   p.bj.done=true;p.bj.result="¡Te has pasado! Pierdes.";
+  }
+  state.status="Carta recibida.";
+ }
+
+ if(a==="bjstand"){
+  if(state.game!=="blackjack"||!p.bj||p.bj.done)return;
+  finishBJ(p);
+ }
+
+ broadcast();
 }
 
+function card(){
+ return [2,3,4,5,6,7,8,9,10,10,10,11][Math.floor(Math.random()*12)];
+}
+function total(cards){
+ let n=cards.reduce((a,b)=>a+b,0);
+ let aces=cards.filter(x=>x===11).length;
+ while(n>21&&aces>0){n-=10;aces--}
+ return n;
+}
+function finishBJ(p){
+ const b=p.bj;
+ while(total(b.dealer)<17)b.dealer.push(card());
+ const me=total(b.cards),dealer=total(b.dealer);
+ b.done=true;
+ if(me>21)b.result="¡Te has pasado! Pierdes.";
+ else if(dealer>21||me>dealer){
+  p.money+=40;b.result="¡Has ganado! +40 fichas.";
+ }else if(me===dealer){
+  p.money+=20;b.result="Empate. Recuperas tu apuesta.";
+ }else b.result="La banca gana.";
+}
+
+function resetBalances(){action("reset")}
+
+function render(){
+ show("casino");
+ $("players").innerHTML=state.players.map((p,i)=>`
+ <div class="player">
+ <b>${safe(p.name)}</b>
+ <div class="balance">💰 ${p.money}</div>
+ <small>Jugador ${i+1}</small>
+ </div>`).join("");
+
+ $("hostPanel").classList.toggle("hidden",!host);
+
+ $("admin").innerHTML=host?state.players.map((p,i)=>
+ `<button class="secondary" onclick="action('add',{target:${i}})">
+ +100 a ${safe(p.name)}
+ </button>`).join(""):"";
+
+ $("status").textContent=state.status;
+
+ const names={
+ slots:"🎰 TRAGAPERRAS",
+ roulette:"🎡 RULETA",
+ blackjack:"🃏 BLACKJACK"
+ };
+ $("gameName").textContent=names[state.game]||"Esperando al anfitrión...";
+ $("gameDescription").textContent="Fichas virtuales · Sin dinero real";
+
+ let html="";
+ const r=state.result;
+
+ if(state.game==="slots"){
+  html=`<div class="machine">${r&&r.type==="slots"?r.roll.join(" "):"❔ ❔ ❔"}</div>
+  <p>10 fichas por giro</p>
+  <button onclick="action('slots')">🎰 GIRAR</button>`;
+  if(r&&r.type==="slots")html+=`<p>${safe(state.players[r.player].name)}: ${r.prize?"Premio "+r.prize:"Sin premio"}</p>`;
+ }
+
+ if(state.game==="roulette"){
+  html=`<div class="wheel">🎡</div>
+  <h3>${r&&r.type==="roulette"?"Resultado: "+r.num+" ("+r.color+")":"Haz tu apuesta"}</h3>
+  <p>Apuesta</p>
+  <input id="bet" type="number" min="1" max="500" value="20">
+  <br>
+  <button onclick="bet('red')">🔴 ROJO</button>
+  <button onclick="bet('black')" class="secondary">⚫ NEGRO</button>
+  <button onclick="bet('green')" style="background:#25945d;color:white">🟢 VERDE (0)</button>`;
+  if(r&&r.type==="roulette")html+=`<p>${safe(state.players[r.player].name)} ${r.win?"ha ganado "+r.prize:"ha perdido"} fichas.</p>`;
+ }
+
+ if(state.game==="blackjack"){
+  const b=state.players[slot]?.bj;
+  html=`<p>Tu apuesta: 20 fichas</p>`;
+  if(!b){
+   html+=`<button onclick="action('bjstart')">🃏 JUGAR BLACKJACK</button>`;
+  }else{
+   html+=`<h3>Tus cartas</h3><div class="cards">${b.cards.join(" · ")}</div>
+   <p>Total: ${total(b.cards)}</p>
+   <h3>Cartas de la banca</h3>
+   <div class="cards">${b.dealer.join(" · ")}</div>
+   <p>Total banca: ${total(b.dealer)}</p>`;
+   if(!b.done){
+    html+=`<button onclick="action('bjhit')">Pedir carta</button>
+    <button class="secondary" onclick="action('bjstand')">Plantarse</button>`;
+   }else{
+    html+=`<h3>${safe(b.result)}</h3>
+    <button onclick="action('bjstart')">Nueva partida</button>`;
+   }
+  }
+ }
+
+ $("gameArea").innerHTML=html;
+}
+
+function bet(color){
+ const amount=Number($("bet").value);
+ action("roulette",{color,amount});
+}
 </script>
 </body>
 </html>
